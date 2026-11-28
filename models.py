@@ -64,5 +64,8 @@ class Connection:
         return self.end_zone if name == self.start_zone else self.start_zone
 
 
-class Graph:
-    """Da fare"""
+@dataclass(frozen=True)
+class Path:
+    """Un percorso valido e il suo costo in turni"""
+    zones: tuple[str, ...]
+    cost: int
