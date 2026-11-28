@@ -119,7 +119,11 @@ class MapParser:
                 self, line: int, type: str, data: str) -> dict[str, Any]:
         """Controlla che i metadata siano corretti e li salva in un dict"""
         data = data.strip()
-        data = data.split("]", 1)[0]
+        if not data.endswith("]"):
+            raise ParseError(line, "metadata has to be between []")
+        data = data[:-1]
+        if "[" in data or "]" in data:
+            raise ParseError(line, f"malformed metadata, got '{data}'")
 
         if type == "connection":
             allowed = self.CONNECTION_KEYS
@@ -174,8 +178,9 @@ class MapParser:
 
         Raises:
             ParseError: se ci sono errori nel file di configurazione"""
+        has_meta = "[" in value
         data: str = ""
-        if "[" in value:
+        if has_meta:
             value, data = value.split("[", 1)
 
         tokens = value.split()
@@ -198,7 +203,7 @@ class MapParser:
         y = self._parse_coordinate(line, raw_y)
 
         metadata: dict[str, Any] = {}
-        if data:
+        if has_meta:
             metadata = self._parse_metadata(line, key, data)
 
         if (key in ("start_hub", "end_hub")
@@ -223,8 +228,9 @@ class MapParser:
 
     def _parse_connections(self, line: int, key: str, link: str) -> None:
         """Crea un oggetto Connection che connette due Zone."""
+        has_meta = "[" in link
         data: str = ""
-        if "[" in link:
+        if has_meta:
             link, data = link.split("[", 1)
         link = link.strip()
         tokens = link.split("-")
@@ -249,7 +255,7 @@ class MapParser:
                              f"duplicate connection '{zone_a}-{zone_b}'")
 
         metadata: dict[str, Any] = {}
-        if data:
+        if has_meta:
             metadata = self._parse_metadata(line, key, data)
 
         connection = Connection(
