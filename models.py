@@ -31,7 +31,6 @@ class ZoneType(Enum):
 @dataclass(frozen=True)
 class Zone:
     """Una zona nella mappa"""
-
     name: str
     x: int
     y: int
@@ -69,3 +68,29 @@ class Path:
     """Un percorso valido e il suo costo in turni"""
     zones: tuple[str, ...]
     cost: int
+
+
+@dataclass
+class Drone:
+    """Un drone il cui percorso viene simulato da start ad end."""
+    drone_id: int
+    path: Path
+    step: int = 0
+    in_transit: bool = False
+
+    @property
+    def position(self) -> str:
+        """Restituisce il nome della zona in cui si trova il drone."""
+        return self.path.zones[self.step]
+
+    @property
+    def is_arrived(self) -> bool:
+        """Controlla se il drone è arrivato alla fine."""
+        path_length: int = len(self.path.zones)
+        return self.step >= path_length - 1
+
+    @property
+    def next_zone(self) -> str | None:
+        """Restituisce il nome della prossima zona
+        o None se il drone è arrivato."""
+        return self.path.zones[self.step + 1] if not self.is_arrived else None

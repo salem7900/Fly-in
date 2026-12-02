@@ -46,30 +46,39 @@ class Graph:
 
     @property
     def start(self) -> Zone:
-        """Restituisce la zona Start"""
+        """Restituisce la zona Start."""
         return self.get_zone(self._start)
 
     @property
     def end(self) -> Zone:
-        """Restituisce la zona End"""
+        """Restituisce la zona End."""
         return self.get_zone(self._end)
 
     @property
     def nb_drones(self) -> int:
-        """Restituisce il numero di droni"""
+        """Restituisce il numero di droni."""
         return self._nb_drones
 
     def get_zone(self, name: str) -> Zone:
-        """Restituisce l'oggetto Zona associato a 'name'"""
+        """Restituisce l'oggetto Zona associato a 'name'."""
         return self._zones[name]
 
     def get_all_zones(self) -> dict[str, Zone]:
-        """Restituisce tutte le Zone"""
+        """Restituisce tutte le Zone."""
         return self._zones
+
+    def get_connection(self, zone_a, zone_b) -> Connection:
+        """Restituisce la connessione tra 2 zone."""
+        try:
+            return self._connections[frozenset({zone_a, zone_b})]
+        except KeyError:
+            raise ValueError(
+                f"no connection between '{zone_a}' and '{zone_b}'"
+            ) from None
 
     def get_neighbors(self, name: str) -> list[tuple[Zone, Connection]]:
         """Restituisce le zone vicine che non sono Blocked
-        e la Connection usata"""
+        e la Connection usata."""
         result: list[tuple[Zone, Connection]] = []
         for conn in self._adjacency[name]:
             neighbor = self.get_zone(conn.other(name))
