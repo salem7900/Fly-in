@@ -2,7 +2,7 @@ from models import Connection, Zone
 
 
 class Graph:
-    """Static map of zones and connections, with adjacency lists."""
+    """Mappa di Zone e Connection con lista di Zone adiacenti."""
 
     def __init__(
         self,

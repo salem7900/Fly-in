@@ -7,9 +7,13 @@ class SimulationError(Exception):
 
 
 class Simulation:
-    """"""
+    """Simula il movimento dei droni in ogni turno"""
     def __init__(self, graph: Graph, drones: list[Drone]) -> None:
-        """"""
+        """
+        Args:
+            graph (Graph): Mappa di tutte le Zone e Connection
+            drones (list[Drone]): Lista di tutti i droni
+        """
         self._graph: Graph = graph
         self._drones: list[Drone] = drones
 
