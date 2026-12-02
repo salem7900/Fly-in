@@ -21,7 +21,7 @@ def main() -> int:
             i in range(1, graph.nb_drones + 1)]
         sim = Simulation(graph, drones).run()
         for n, turn in enumerate(sim, 1):
-            print("".join(text for _, text in turn))
+            print(f"Turn {n}: " + "".join(text for _, text in turn))
     except ParseError as e:
         print(f"Parse error: {e}", file=sys.stderr)
         return 1
