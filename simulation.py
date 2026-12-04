@@ -74,8 +74,10 @@ class Simulation:
         for drone in active:
             current = drone.position
             new = drone.next_zone
-            conn = self._graph.get_connection(current, new)
             if new is None:
+                continue
+            conn = self._graph.get_connection(current, new)
+            if conn is None:
                 continue
             next_zone = self._graph.get_zone(new)
             pair = frozenset({current, new})

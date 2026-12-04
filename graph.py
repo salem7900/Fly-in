@@ -67,7 +67,7 @@ class Graph:
         """Restituisce tutte le Zone."""
         return self._zones
 
-    def get_connection(self, zone_a, zone_b) -> Connection:
+    def get_connection(self, zone_a: str, zone_b: str) -> Connection:
         """Restituisce la connessione tra 2 zone."""
         try:
             return self._connections[frozenset({zone_a, zone_b})]
