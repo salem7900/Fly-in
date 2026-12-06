@@ -1,4 +1,5 @@
 from graph import Graph
+from models import ZoneType
 
 
 RESET = "\033[0m"
@@ -24,18 +25,21 @@ ANSI_COLORS: dict[str, str] = {
     "darkred": "\033[38;5;88m",
 }
 
+BG_DARKRED = "\033[48;5;52m"
+BG_RESET = "\033[49m"
 
 class Display:
-    """"""
+    """Gestisce la rappresentazione grafica della simulazione.
+    Va usata la flag --visual"""
     def __init__(
         self,
         graph: Graph,
         turns: list[list[tuple[int, str]]]
             ) -> None:
-        """"""
+        """Salva in self._position il numero di droni in ogni zona alla fine
+        di ogni turno."""
         self._graph = graph
         self._turns = turns
-        self._use_color = True
         self._position: dict[int, str] = {}
         self._in_flight: dict[int, tuple[str, str]] = {}
         self._delivered: int = 0
@@ -48,33 +52,34 @@ class Display:
 
     def _zone_ansi(self, name: str) -> str:
         """Ritorna il codice ANSI di una zona, o '' se non c'è."""
-        if not self._use_color:
-            return ""
-        color = self._graph.get_zone(name).color
-        if color is None:
-            return ""
-        return ANSI_COLORS.get(color, "")
+        zone = self._graph.get_zone(name)
+        color = ANSI_COLORS.get(zone.color, "") if zone.color else ""
+        if zone.zone_type == ZoneType.RESTRICTED:
+            pattern = f"{BG_DARKRED}{BOLD}"
+        elif zone.zone_type == ZoneType.PRIORITY:
+            pattern = f"{ITALIC}"
+        else:
+            pattern = ""        
+        return f"{pattern}{color}"
 
     def _colorize(self, move: str, in_conn: bool = False) -> str:
         """Riceve il movimento di un drone e lo colora del colore della Zone
         usando ANSI.
 
         I droni in viaggio verso una zona restricted vengono scritti
-        in corsivo.
+        in grassetto.
 
         Args:
             move: 'id_drone-posizione'.
             in_conn: True se il drone è in una connection
             verso una zona restricted.
         """
-        if not self._use_color:
-            return move
         position = move.split("-")[-1]
         ansi = self._zone_ansi(position)
-        style = ITALIC if in_conn else ""
+        style = BOLD if in_conn else ""
         if not ansi and not style:
             return move
-        return f"{style}{ansi} → {move}{RESET}"
+        return f"{style}{ansi}{move}{RESET}"
 
     def _format_turn(self, turn: list[tuple[int, str]]) -> str:
         """Restituisce la versione colorata di ogni turno."""
@@ -117,15 +122,15 @@ class Display:
             cap = ("inf" if zone.is_start or zone.is_end
                    else str(zone.max_drones))
             label = f"{name} {count}/{cap}"
-            if self._use_color:
-                ansi = self._zone_ansi(name)
+            ansi = self._zone_ansi(name)
             result.append(f"{ansi}{label}{RESET}" if ansi else label)
         if self._delivered:
             result.append(f"\033[31mArrived: {self._delivered}{RESET}")
         return " ".join(result)
 
     def display(self) -> None:
-        """"""
+        """Stampa a schermo il numero del turno, le mosse fatte dai droni
+        in quel turno e il numero di droni in ogni zona."""
         for n, turn in enumerate(self._turns, 1):
             header = (f"{DIM}──{RESET} {BOLD}Turn {n}"
                       f"{RESET} {DIM}{'─' * 50}{RESET}")
