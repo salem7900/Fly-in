@@ -3,6 +3,8 @@ PYTHON  ?= $(VENV)/bin/python3
 PIP     := $(VENV)/bin/pip
 MAIN    := main.py
 MAP     ?= maps/easy/01_linear_path.txt
+ARGS    ?=
+
 
 MYPY_FLAGS := --warn-return-any --warn-unused-ignores \
 	--ignore-missing-imports --disallow-untyped-defs \
@@ -16,7 +18,7 @@ install:
 	$(PIP) install flake8 mypy pytest
 
 run:
-	$(PYTHON) $(MAIN) $(MAP)
+	$(PYTHON) $(MAIN) $(MAP) $(ARGS)
 
 debug:
 	$(PYTHON) -m pdb $(MAIN) $(MAP)

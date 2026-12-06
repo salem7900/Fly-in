@@ -1,23 +1,41 @@
+import argparse
 import sys
 
+from display import Display
 from parser import MapParser, ParseError
 from pathfinder import NoPathError
 from scheduler import Scheduler
 from simulation import Simulation, SimulationError
 
 
+def parse_args() -> argparse.Namespace:
+    """Esegue il parsing degli argomenti ricevuti dalla command line"""
+    parser = argparse.ArgumentParser(
+        description="Route drones through a network of zones."
+    )
+    parser.add_argument("map_file", help="path to the map file")
+    parser.add_argument(
+        "--visual",
+        action="store_true",
+        help="show the colored step-by-step visualization",
+    )
+    return parser.parse_args()
+
+
 def main() -> int:
     """"""
-    if len(sys.argv) != 2:
-        print("Usage: python main.py <map>", file=sys.stderr)
-        return 1
+    args = parse_args()
+
     try:
         parser = MapParser()
-        graph = parser.parse_file(sys.argv[1])
+        graph = parser.parse_file(args.map_file)
         drones = Scheduler(graph).assign()
-        sim = Simulation(graph, drones).run()
-        for n, turn in enumerate(sim, 1):
-            print(f"Turn {n}: " + " ".join(text for _, text in turn))
+        turns = Simulation(graph, drones).run()
+        if args.visual:
+            Display(graph, turns).display()
+        else:
+            for turn in turns:
+                print(" ".join(text for _, text in turn))
     except ParseError as e:
         print(f"Parse error: {e}", file=sys.stderr)
         return 1
