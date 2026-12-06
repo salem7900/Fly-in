@@ -23,7 +23,8 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> int:
-    """"""
+    """Simula i movimenti necessari ad una flotta di droni per andare da
+    un punto start ad un punto end nel minor tempo(turni) possibile."""
     args = parse_args()
 
     try:

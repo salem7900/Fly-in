@@ -9,7 +9,6 @@ BOLD = "\033[1m"
 DIM = "\033[2m"
 UNDERLINE = "\033[4m"
 ITALIC = "\033[3m"
-REVERSED = "\033[7m"
 
 ANSI_COLORS: dict[str, str] = {
     "black": "\033[30m",
@@ -25,8 +24,6 @@ ANSI_COLORS: dict[str, str] = {
     "darkred": "\033[38;5;88m",
 }
 
-BG_DARKRED = "\033[48;5;52m"
-BG_RESET = "\033[49m"
 
 class Display:
     """Gestisce la rappresentazione grafica della simulazione.
@@ -55,11 +52,11 @@ class Display:
         zone = self._graph.get_zone(name)
         color = ANSI_COLORS.get(zone.color, "") if zone.color else ""
         if zone.zone_type == ZoneType.RESTRICTED:
-            pattern = f"{BG_DARKRED}{BOLD}"
+            pattern = f"{BOLD}"
         elif zone.zone_type == ZoneType.PRIORITY:
             pattern = f"{ITALIC}"
         else:
-            pattern = ""        
+            pattern = ""
         return f"{pattern}{color}"
 
     def _colorize(self, move: str, in_conn: bool = False) -> str:
