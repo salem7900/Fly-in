@@ -15,7 +15,7 @@ MYPY_FLAGS := --warn-return-any --warn-unused-ignores \
 install:
 	python3 -m venv $(VENV)
 	$(PIP) install --upgrade pip
-	$(PIP) install flake8 mypy pytest
+	$(PIP) install flake8 mypy
 
 run:
 	$(PYTHON) $(MAIN) $(MAP) $(ARGS)

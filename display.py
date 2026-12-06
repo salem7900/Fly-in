@@ -120,6 +120,8 @@ class Display:
             if self._use_color:
                 ansi = self._zone_ansi(name)
             result.append(f"{ansi}{label}{RESET}" if ansi else label)
+        if self._delivered:
+            result.append(f"\033[31mArrived: {self._delivered}{RESET}")
         return " ".join(result)
 
     def display(self) -> None:
