@@ -48,6 +48,7 @@ def main() -> int:
         return 1
     except SimulationError as e:
         print(f"SimulationError: {e}", file=sys.stderr)
+        return 1
 
     return 0
 

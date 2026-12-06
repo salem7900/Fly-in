@@ -5,3 +5,5 @@ config_test.txt
 __pycache__/
 tests/
 try_scheduler.py
+.mypy_cache/
+.pytest_cache/

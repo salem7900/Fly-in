@@ -64,7 +64,7 @@ venv/bin/python3 main.py <map_file> [--visual]
 
 ```
 main.py          entry point (argument parsing, orchestration, error handling)
-parser.py    MapParser, ParseError
+parser.py        MapParser, ParseError
 models.py        ZoneType, Zone, Connection, Path, Drone
 graph.py         Graph (zones, adjacency lists)
 pathfinder.py    Pathfinder (Dijkstra, multiple paths), NoPathError
@@ -207,7 +207,8 @@ the next step.
 - **Moves**: each move is colored with the `color` of its destination zone
   (zones without a color, or with a color name that has no ANSI equivalent, are
   left uncolored). Drones in flight on a connection to a restricted zone are
-  underlined/italic so they can be told apart from normal moves.
+  bolded and drones in a priority zone are italicized so they can be told
+  apart from normal moves.
 - **Zones**: only the occupied zones, as `name count/capacity` (`inf` for the
   start and end zones), in the zone color. Restricted zones are highlighted and
   full zones are easy to spot, which shows at a glance **where drones pile up

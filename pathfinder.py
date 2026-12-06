@@ -9,6 +9,9 @@ class NoPathError(Exception):
 
 
 class Pathfinder:
+    """Calcola il path più breve con find_shortest_path()
+    e un insieme di path validi con find_all_paths()."""
+
     def __init__(self, graph: Graph) -> None:
         """Riceve il graph che contiene l'elenco di zone adiacenti"""
         self._graph: Graph = graph

@@ -4,7 +4,8 @@ from pathfinder import Pathfinder
 
 
 class Scheduler:
-    """Assegna a tutti i droni il Path più breve"""
+    """Assegna a tutti i droni il Path che impiegherà meno turni ad
+    arrivare ad end."""
 
     def __init__(self, graph: Graph) -> None:
         """Richiama Pathfinder per calcolare diversi Path per gestire
